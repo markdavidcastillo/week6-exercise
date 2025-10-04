@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registerForm">
+  <input type="text" name="regName" placeholder="Full Name" required>
+  <input type="email" name="regEmail" placeholder="Email Address" required>
+  <input type="password" name="regPassword" placeholder="Password" required>
+  <input type="password" name="regConfirm" placeholder="Confirm Password" required>
+  <a href="index.html" style="display:block;margin:10px 0 16px 0;color:#0a0908;text-decoration:underline;">Go back to login</a>
+  <button type="submit">Register</button>
+    </form>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $("#registerForm").validate({
+        rules: {
+          regName: "required",
+          regEmail: {
+            required: true,
+            email: true
+          },
+          regPassword: {
+            required: true,
+            minlength: 6
+          },
+          regConfirm: {
+            required: true,
+            equalTo: "[name='regPassword']"
+          }
+        },
+        messages: {
+          regName: "Please enter your name",
+          regEmail: "Please enter a valid email address",
+          regPassword: {
+            required: "Please enter a password",
+            minlength: "Password must be at least 6 characters"
+          },
+          regConfirm: {
+            required: "Please confirm your password",
+            equalTo: "Passwords do not match"
+          }
+        },
+        submitHandler: function(form) {
+          alert("Registration successful!");
+          form.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
